@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diario de Aventuras</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <style>
+        .diary-list {
+            grid-template-columns: minmax(0, 1fr);
+            max-width: 1000px;
+        }
+
+        .diary-day {
+            gap: 0;
+            padding: 20px 22px;
+
+            border-left: 3px solid #d9b66d;
+
+            background:
+                radial-gradient(
+                    ellipse at 100% 0,
+                    #d9b66d0c,
+                    transparent 55%
+                ),
+                linear-gradient(
+                    155deg,
+                    #292b31,
+                    #202126 70%
+                );
+        }
+
+        .diary-day-title {
+            margin: 0;
+
+            color: #f5e8ce;
+
+            font-family:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            font-size:
+                clamp(
+                    1.25rem,
+                    3vw,
+                    1.7rem
+                );
+
+            line-height: 1.2;
+        }
+
+        .diary-content {
+            margin-top: 18px;
+        }
+
+        .diary-content h5 {
+            margin-top: 24px;
+            margin-bottom: 10px;
+
+            color: #e4c77f;
+
+            font-size: 1rem;
+        }
+
+        .diary-content p {
+            margin: 0 0 14px;
+
+            color: #d4d0c8;
+
+            line-height: 1.7;
+        }
+
+        .diary-content ul {
+            color: #d4d0c8;
+            line-height: 1.7;
+        }
+
+        .diary-content strong {
+            color: #f5e8ce;
+        }
+
+        .diary-content hr {
+            border: 0;
+            border-top: 1px solid #ffffff14;
+
+            margin: 20px 0;
+        }
+
+        .diary-content h3 {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Navegación principal">
+            <a href="profiles.html">Personajes</a>
+            <a href="misions.html">Misiones</a>
+            <a href="shop.html">Tienda</a>
+            <a href="diario.html" aria-current="page">Diario</a>
+        </nav>
+    </header>
+
+    <h1>📖 Diario de Aventuras</h1>
+
+    <p id="message" role="status" aria-live="polite">
+        Cargando diario...
+    </p>
+
+    <main
+        id="journal"
+        class="index diary-list">
+    </main>
+
+    <script>
+
+        async function loadDiary() {
+
+            const message =
+                document.getElementById('message');
+
+            const journal =
+                document.getElementById('journal');
+
+            try {
+
+                const response =
+                    await fetch(
+                        './data/Diario de la aventura.md'
+                    );
+
+                if (!response.ok) {
+                    throw new Error(
+                        `HTTP ${response.status}`
+                    );
+                }
+
+                const markdown =
+                    await response.text();
+
+                const days = markdown
+                    .split(/^###\s+/m)
+                    .filter(Boolean);
+
+                journal.replaceChildren();
+
+                days.forEach(day => {
+
+                    const lines =
+                        day.split('\n');
+
+                    const title =
+                        lines.shift().trim();
+
+                    const content =
+                        lines.join('\n');
+
+                    const card =
+                        document.createElement(
+                            'article'
+                        );
+
+                    card.className =
+                        'card diary-day';
+
+                    card.innerHTML = `
+                        <h2 class="diary-day-title">
+                            ${title}
+                        </h2>
+
+                        <div class="diary-content">
+                            ${marked.parse(content)}
+                        </div>
+                    `;
+
+                    journal.appendChild(card);
+                });
+
+                message.textContent = '';
+
+            } catch (error) {
+
+                message.textContent =
+                    `No se pudo cargar el diario: ${error.message}`;
+            }
+        }
+
+        loadDiary();
+
+    </script>
+
+</body>
+
+</html>

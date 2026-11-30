@@ -565,3 +565,85 @@ h1 {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+.diary-list {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 1000px;
+}
+
+.diary-day {
+    position: relative;
+    gap: 0;
+    padding: 20px 22px;
+    border-left: 3px solid #d9b66d;
+
+    background:
+        radial-gradient(
+            ellipse at 100% 0,
+            #d9b66d0c,
+            transparent 55%
+        ),
+        linear-gradient(
+            155deg,
+            #292b31,
+            #202126 70%
+        );
+}
+
+.diary-day-title {
+    margin: 0;
+
+    color: #f5e8ce;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(
+            1.25rem,
+            3vw,
+            1.7rem
+        );
+
+    line-height: 1.2;
+}
+
+.diary-content {
+    margin-top: 18px;
+}
+
+.diary-content h5 {
+    margin-top: 24px;
+    margin-bottom: 10px;
+
+    color: #e4c77f;
+
+    font-size: 1rem;
+}
+
+.diary-content p {
+    margin: 0 0 14px;
+
+    color: #d4d0c8;
+
+    line-height: 1.7;
+}
+
+.diary-content ul {
+    color: #d4d0c8;
+    line-height: 1.7;
+}
+
+.diary-content strong {
+    color: #f5e8ce;
+}
+
+.diary-content hr {
+    border: 0;
+    border-top: 1px solid #ffffff14;
+
+    margin: 20px 0;
+}
